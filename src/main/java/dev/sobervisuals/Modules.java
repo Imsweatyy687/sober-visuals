@@ -64,7 +64,12 @@ public final class Modules {
             new Option("Offset Y", 4, "-60", "-40", "-20", "-10", "0", "10", "20", "40", "60"),
             new Option("Offset Z", 4, "-60", "-40", "-20", "-10", "0", "10", "20", "40", "60"));
 
-    public static final List<Module> ALL = List.of(FULLBRIGHT, ZOOM, CROSSHAIR, BLOCK_OVERLAY, SWING);
+    public static final Module KNIFE = new Module("CS Knife",
+            new Option("Knife", 0, "Karambit", "Butterfly", "Katana"),
+            new Option("Deploy Anim", 1, "Off", "On"),
+            new Option("Speed %", 1, "50", "100", "150", "200"));
+
+    public static final List<Module> ALL = List.of(FULLBRIGHT, ZOOM, CROSSHAIR, BLOCK_OVERLAY, SWING, KNIFE);
 
     public static int rgb(Option color) { return RGB[color.index]; }
 

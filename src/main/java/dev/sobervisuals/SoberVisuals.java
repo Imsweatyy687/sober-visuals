@@ -2,6 +2,7 @@ package dev.sobervisuals;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -23,6 +24,8 @@ public class SoberVisuals implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Modules.load();
+        Knife.register();
+        ClientLifecycleEvents.CLIENT_STARTED.register(Knife::apply);
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("sobervisuals", "main"));
         KeyMapping menu = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.sobervisuals.menu", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, category));
@@ -31,6 +34,7 @@ public class SoberVisuals implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (menu.consumeClick()) mc.gui.setScreen(new VisualsScreen());
+            Knife.tick(mc);
             fullbright(mc);
             zoom(mc, Modules.ZOOM.on && zoom.isDown());
         });

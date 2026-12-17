@@ -60,6 +60,11 @@ public class VisualsScreen extends Screen {
     }
 
     @Override
+    public void removed() {
+        Knife.apply(minecraft);
+    }
+
+    @Override
     public boolean isPauseScreen() {
         return false;
     }
