@@ -75,13 +75,13 @@ public final class Modules {
             new Option("Knife", 0, "Karambit", "Butterfly", "Katana"),
             new Option("Deploy Anim", 1, "Off", "On"),
             new Option("Speed %", 1, "50", "100", "150", "200"),
-            new Option("Sparkle", 1, "Off", "On"),
-            new Option("Slash Trail", 1, "Off", "On"));
+            new Option("Sparkle", 0, "Off", "On"),
+            new Option("Slash Trail", 0, "Off", "On"));
 
     public static final Module GLINT = new Module("Custom Glint",
             new Option("Glint", 1, "Vanilla", "Palm", "Galaxy", "Rainbow", "Ice", "Summer", "Lagoon", "Inferno", "Velvet", "Aurum"),
             new Option("Speed %", 3, "0", "25", "50", "75", "100"),
-            new Option("Strength %", 4, "25", "50", "75", "100"));
+            new Option("Strength %", 3, "25", "50", "75", "100"));
 
     public static final Module HIT = new Module("Hit Effects",
             new Option("Effect", 1, "Sparks", "Crit", "Flame", "Hearts", "Notes", "Cloud"),
@@ -138,6 +138,7 @@ public final class Modules {
         for (Module m : ALL) {
             m.on = Boolean.parseBoolean(p.getProperty(m.name));
             for (Option o : m.options) {
+                o.index = Math.max(0, Math.min(o.index, o.values.length - 1));
                 String saved = p.getProperty(m.name + "." + o.name);
                 for (int i = 0; i < o.values.length; i++) if (o.values[i].equals(saved)) o.index = i;
             }
