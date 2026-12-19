@@ -38,16 +38,23 @@ public final class Modules {
 
     private static final String[] COLORS = {"Purple", "Mint", "Cyan", "Pink", "Orange", "Red", "White"};
     private static final int[] RGB = {0x8B6CFF, 0x7CF7C5, 0x4FE6FF, 0xFF7AD9, 0xFF7A1F, 0xFF4050, 0xFFFFFF};
+    public static final String[] COLOR_NAMES = COLORS;
+    public static final int[] RGB_VALUES = RGB;
 
     public static final Module FULLBRIGHT = new Module("Fullbright");
     public static final Module ZOOM = new Module("Zoom",
             new Option("FOV", 1, "30", "40", "50"));
     public static final Module CROSSHAIR = new Module("Custom Crosshair",
-            new Option("Shape", 0, "Dot", "Plus", "Square"),
-            new Option("Size", 1, "1", "2", "3", "5", "7"),
-            new Option("Gap", 1, "0", "2", "4", "6"),
-            new Option("Color", 0, COLORS));
+            new Option("Style", 0, "Sober Bottle", "Island Sun", "Wave", "SoberClient Y", "Cross", "Ring", "Brackets", "Dot",
+                    "Orbit", "Diamond", "Chevron", "Triad", "Corners", "Micro Dot", "Thin Plus", "Tee"),
+            new Option("Size", 2, "3", "4", "5", "7", "9", "12"),
+            new Option("Thickness", 0, "1", "1.5", "2", "3"),
+            new Option("Gap", 2, "0", "1", "2", "3", "5"),
+            new Option("Color", 2, "Purple", "Mint", "Cyan", "Pink", "Orange", "Red", "White", "Rainbow"),
+            new Option("Opacity %", 4, "20", "40", "60", "80", "100"),
+            new Option("Outline", 1, "Off", "On"));
     public static final Module BLOCK_OVERLAY = new Module("Block Overlay",
+            new Option("Style", 0, "Classic", "Galaxy", "Palm", "Target", "Hologram", "Opal", "Molten", "Grid", "Lattice", "Stripes"),
             new Option("Color", 1, COLORS),
             new Option("Rainbow", 0, "Off", "On"),
             new Option("Width", 2, "1", "2", "3", "5", "7", "10"),
@@ -67,9 +74,38 @@ public final class Modules {
     public static final Module KNIFE = new Module("CS Knife",
             new Option("Knife", 0, "Karambit", "Butterfly", "Katana"),
             new Option("Deploy Anim", 1, "Off", "On"),
-            new Option("Speed %", 1, "50", "100", "150", "200"));
+            new Option("Speed %", 1, "50", "100", "150", "200"),
+            new Option("Sparkle", 1, "Off", "On"),
+            new Option("Slash Trail", 1, "Off", "On"));
 
-    public static final List<Module> ALL = List.of(FULLBRIGHT, ZOOM, CROSSHAIR, BLOCK_OVERLAY, SWING, KNIFE);
+    public static final Module GLINT = new Module("Custom Glint",
+            new Option("Glint", 1, "Vanilla", "Palm", "Galaxy", "Rainbow", "Ice", "Summer", "Lagoon", "Inferno", "Velvet", "Aurum"),
+            new Option("Speed %", 3, "0", "25", "50", "75", "100"),
+            new Option("Strength %", 4, "25", "50", "75", "100"));
+
+    public static final Module HIT = new Module("Hit Effects",
+            new Option("Effect", 1, "Sparks", "Crit", "Flame", "Hearts", "Notes", "Cloud"),
+            new Option("Amount", 2, "4", "8", "12", "20", "30"));
+    public static final Module JUMP = new Module("Jump Circles",
+            new Option("Effect", 0, "Sparks", "Crit", "Flame", "Hearts", "Notes", "Cloud"),
+            new Option("Radius", 2, "4", "6", "8", "12", "16"));
+    public static final Module TRAILS = new Module("Trails",
+            new Option("Effect", 0, "Sparks", "Crit", "Flame", "Hearts", "Notes", "Cloud"),
+            new Option("Amount", 0, "1", "2", "3", "5"));
+    public static final Module FIREFLIES = new Module("Fireflies",
+            new Option("Amount", 1, "16", "32", "64", "96"));
+    public static final Module WEATHER = new Module("Weather Notifier");
+    public static final Module TARGET = new Module("Target HUD",
+            new Option("Show Health Number", 1, "Off", "On"));
+
+    public static final Module ITEM_PACK = new Module("Item Pack");
+
+    public static final Module TYPING = new Module("Animated Typing",
+            new Option("Speed ms", 1, "100", "180", "300", "500"),
+            new Option("Slide px", 2, "0", "2", "4", "6", "10"),
+            new Option("Hide Cursor", 0, "Off", "On"));
+
+    public static final List<Module> ALL = List.of(FULLBRIGHT, ZOOM, CROSSHAIR, BLOCK_OVERLAY, SWING, KNIFE, GLINT, HIT, JUMP, TRAILS, FIREFLIES, WEATHER, TARGET, ITEM_PACK, TYPING);
 
     public static int rgb(Option color) { return RGB[color.index]; }
 

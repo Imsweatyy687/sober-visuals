@@ -9,12 +9,12 @@ public class VisualsScreen extends Screen {
     private static final int X = 20, Y = 20, W = 130, H = 15;
 
     public VisualsScreen() {
-        super(Component.literal("Sober Visuals"));
+        super(Component.literal("Sober Glint"));
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        row(g, Y, 0xFF12121C, "Visuals", 6);
+        row(g, Y, 0xFF12121C, "Sober Glint", 6);
         int y = Y + H;
         for (Modules.Module m : Modules.ALL) {
             row(g, y, m.on ? 0xFF3B2F8F : 0xFF1A1A26, m.name, 6);

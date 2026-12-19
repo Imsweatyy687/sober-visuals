@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
@@ -14,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Knife shapes and deploy timing ported from SoberClient (GPL-3.0, Copyright (C) 2026 Violet). */
 public final class Knife {
+    private static final String[] GLINTS = {"palm", "galaxy", "rainbow", "ice", "summer", "lagoon", "inferno", "velvet", "aurum"};
     private static final String[] NAMES = {"Karambit", "Butterfly", "Katana"};
 
     // time, x, y, z, pitch, yaw, roll, spin (from the original keyframes)
@@ -37,6 +40,10 @@ public final class Knife {
         for (String name : NAMES) {
             ResourceLoader.registerBuiltinPack(id(name), mod, Component.literal("Sober " + name), PackActivationType.NORMAL);
         }
+        ResourceLoader.registerBuiltinPack(id("fnpack"), mod, Component.literal("Sober item pack"), PackActivationType.NORMAL);
+        for (String name : GLINTS) {
+            ResourceLoader.registerBuiltinPack(id("glint_" + name), mod, Component.literal("Sober glint " + name), PackActivationType.NORMAL);
+        }
     }
 
     private static Identifier id(String name) {
@@ -54,6 +61,19 @@ public final class Knife {
             if (want && !selected.contains(pack)) changed |= selected.add(pack);
             if (!want) changed |= selected.remove(pack);
         }
+        for (String name : GLINTS) {
+            String pack = id("glint_" + name).toString();
+            boolean want = Modules.GLINT.on && Modules.GLINT.options[0].value().equalsIgnoreCase(name);
+            if (want && !selected.contains(pack)) changed |= selected.add(pack);
+            if (!want) changed |= selected.remove(pack);
+        }
+        String items = id("fnpack").toString();
+        if (Modules.ITEM_PACK.on && !selected.contains(items)) changed |= selected.add(items);
+        if (!Modules.ITEM_PACK.on) changed |= selected.remove(items);
+        if (Modules.GLINT.on) {
+            mc.options.glintSpeed().set(Modules.GLINT.options[1].number() / 100.0);
+            mc.options.glintStrength().set(Modules.GLINT.options[2].number() / 100.0);
+        }
         if (!changed) return;
         repo.setSelected(selected);
         mc.options.updateResourcePacks(repo);
@@ -69,8 +89,30 @@ public final class Knife {
         boolean holding = holding(mc);
         int slot = mc.player == null ? -1 : mc.player.getInventory().getSelectedSlot();
         if (holding && (!wasHolding || slot != lastSlot)) deployedAt = System.nanoTime();
+        if (holding) effects(mc);
         wasHolding = holding;
         lastSlot = slot;
+    }
+
+    /** Approximate effects: client-side particles near where the blade is, not drawn on the blade itself. */
+    private static void effects(Minecraft mc) {
+        var p = mc.player;
+        if (mc.level == null || mc.options.getCameraType().isFirstPerson() == false && !p.swinging) return;
+        Vec3 look = p.getLookAngle();
+        Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
+        Vec3 eye = p.getEyePosition();
+        if (Modules.KNIFE.options[4].value().equals("On") && p.swinging) {
+            float progress = p.getAttackAnim(1.0F);
+            for (int i = 0; i < 2; i++) {
+                float q = Math.max(0.0F, progress - i * 0.08F);
+                Vec3 at = eye.add(look.scale(0.9)).add(right.scale(0.55 - q * 1.1)).add(0, -0.1 + 0.2 * Math.sin(q * Math.PI), 0);
+                mc.level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, 0, 0);
+            }
+        }
+        if (Modules.KNIFE.options[3].value().equals("On") && !p.swinging && mc.level.getGameTime() % 12 == 0) {
+            Vec3 at = eye.add(look.scale(0.75)).add(right.scale(0.3 + mc.level.random.nextFloat() * 0.25)).add(0, -0.35 + mc.level.random.nextFloat() * 0.2, 0);
+            mc.level.addParticle(ParticleTypes.END_ROD, at.x, at.y, at.z, 0, 0.01, 0);
+        }
     }
 
     public static void animate(PoseStack pose) {
