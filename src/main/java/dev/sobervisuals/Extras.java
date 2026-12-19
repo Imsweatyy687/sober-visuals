@@ -35,7 +35,7 @@ public final class Extras {
             Vec3 at = hit.getEntity().position().add(0, hit.getEntity().getBbHeight() * 0.6, 0);
             for (int i = 0; i < count; i++) {
                 level.addParticle(type, at.x, at.y, at.z,
-                        (level.random.nextDouble() - 0.5) * 0.4, level.random.nextDouble() * 0.3, (level.random.nextDouble() - 0.5) * 0.4);
+                        (level.getRandom().nextDouble() - 0.5) * 0.4, level.getRandom().nextDouble() * 0.3, (level.getRandom().nextDouble() - 0.5) * 0.4);
             }
         }
         wasSwinging = p.swinging;
@@ -54,18 +54,18 @@ public final class Extras {
         if (Modules.TRAILS.on && p.getDeltaMovement().horizontalDistanceSqr() > 0.002) {
             ParticleOptions type = particle(Modules.TRAILS.options[0].value());
             for (int i = 0; i < Modules.TRAILS.options[1].number(); i++) {
-                level.addParticle(type, p.getX() + (level.random.nextDouble() - 0.5) * 0.4, p.getY() + 0.15 + level.random.nextDouble() * 0.2,
-                        p.getZ() + (level.random.nextDouble() - 0.5) * 0.4, 0, 0.01, 0);
+                level.addParticle(type, p.getX() + (level.getRandom().nextDouble() - 0.5) * 0.4, p.getY() + 0.15 + level.getRandom().nextDouble() * 0.2,
+                        p.getZ() + (level.getRandom().nextDouble() - 0.5) * 0.4, 0, 0.01, 0);
             }
         }
 
         if (Modules.FIREFLIES.on && level.getGameTime() % 4 == 0) {
             int count = Modules.FIREFLIES.options[0].number() / 8;
             for (int i = 0; i < count; i++) {
-                double x = p.getX() + (level.random.nextDouble() - 0.5) * 24;
-                double y = p.getY() + level.random.nextDouble() * 4 - 1;
-                double z = p.getZ() + (level.random.nextDouble() - 0.5) * 24;
-                level.addParticle(ParticleTypes.END_ROD, x, y, z, (level.random.nextDouble() - 0.5) * 0.01, 0.005, (level.random.nextDouble() - 0.5) * 0.01);
+                double x = p.getX() + (level.getRandom().nextDouble() - 0.5) * 24;
+                double y = p.getY() + level.getRandom().nextDouble() * 4 - 1;
+                double z = p.getZ() + (level.getRandom().nextDouble() - 0.5) * 24;
+                level.addParticle(ParticleTypes.END_ROD, x, y, z, (level.getRandom().nextDouble() - 0.5) * 0.01, 0.005, (level.getRandom().nextDouble() - 0.5) * 0.01);
             }
         }
 

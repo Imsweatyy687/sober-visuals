@@ -1,16 +1,14 @@
 package dev.sobervisuals;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 
 /** Ported from SoberClient's Animated Typing (GPL-3.0, Copyright (C) 2026 Violet). */
 public final class AnimatedTyping {
     public static boolean applies() {
-        return Modules.TYPING.on && Minecraft.getInstance().screen instanceof ChatScreen;
+        return Modules.TYPING.on;
     }
 
     public static long[] track(String last, String now, long[] times) {

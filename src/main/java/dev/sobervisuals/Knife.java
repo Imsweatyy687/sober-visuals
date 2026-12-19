@@ -110,7 +110,7 @@ public final class Knife {
             }
         }
         if (Modules.KNIFE.options[3].value().equals("On") && !p.swinging && mc.level.getGameTime() % 12 == 0) {
-            Vec3 at = eye.add(look.scale(0.75)).add(right.scale(0.3 + mc.level.random.nextFloat() * 0.25)).add(0, -0.35 + mc.level.random.nextFloat() * 0.2, 0);
+            Vec3 at = eye.add(look.scale(0.75)).add(right.scale(0.3 + mc.level.getRandom().nextFloat() * 0.25)).add(0, -0.35 + mc.level.getRandom().nextFloat() * 0.2, 0);
             mc.level.addParticle(ParticleTypes.END_ROD, at.x, at.y, at.z, 0, 0.01, 0);
         }
     }
